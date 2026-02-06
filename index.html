@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Uphiko Films and Pictures</title>
+
+  <style>
+    /* Reset and basic styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f4f4f4;
+      padding: 10px;
+    }
+
+    /* Header styles */
+    header {
+      background-image: url('img/3000.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #fff;
+      padding: 70px 60px;
+      text-align: center;
+      position: relative;
+    }
+    /* Logo Styling */
+    .logo {
+      position: absolute;
+      top: 50px;
+      left: 10px;
+      width: 600px;
+      height: 60px;
+      object-fit: contain;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    header h1 {
+      font-size: 2em; /* smaller for mobile */
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 1em;
+    }
+   
+    nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center; /* This centers the nav items horizontally */
+}
+
+
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 8px 0;
+      font-size: 1em;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Sections */
+    section {
+      padding: 20px 10px;
+      max-width: 95%;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.8em;
+      color: #222;
+    }
+
+    /* Services cards */
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .service-card {
+      background: #fff;
+      padding: 15px;
+      flex: 1 1 90%;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      margin: 10px 0;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Portfolio images */
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .portfolio img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      height: 150px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .portfolio img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Modal for zoomed image */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80%;
+    }
+    /* Contact form styles */
+    form#orderForm {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 500px;
+    }
+    form label {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #34495e;
+    }
+    form input[type="text"],
+    form input[type="email"],
+    form input[type="number"],
+    form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1em;
+      transition: border-color 0.2s;
+    }
+    form input[type="number"] {
+      -webkit-appearance: textfield;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    form input[type="number"]::-webkit-inner-spin-button,
+    form input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    form input:focus,
+    form textarea:focus {
+      border-color: #d35400;
+      outline: none;
+    }
+    form button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      background-color: #ba672f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    form button:hover {
+      background-color: #e67e22;
+      transform: translateY(-2px);
+    }
+
+    /* Collage styles */
+    .collage {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .photo {
+      width: 100%;
+      padding: 2px;
+    }
+    .photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Gallery styles */
+    #gallery {
+      padding: 20px;
+    }
+    .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .gallery-container img {
+      width: calc(20% - 10px);
+      max-width: 150px;
+      height: auto;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-container img:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    /* Highlight slider */
+    #category-slider {
+      padding: 40px 20px;
+      background-color: #fff;
+    }
+    .slider-container {
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+    .slider-track {
+      display: flex;
+      width: calc(250px * 10);
+      animation: slide 20s linear infinite;
+    }
+    .slide {
+      min-width: 250px;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+    .slide img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      height: 150px;
+    }
+    @keyframes slide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Video gallery styles */
+    #video-gallery {
+      padding: 20px;
+      background-color: #eef;
+      text-align: center;
+    }
+    #video-gallery h2 {
+      margin-bottom: 20px;
+    }
+    .video-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    video {
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    video:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    /* Collage inside frame */
+    .collage {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      border: 2px solid #ccc;
+    }
+
+    /* Toggle buttons for portfolios */
+    button {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.2em;
+      margin: 10px 0;
+      background-color: #4CAF50;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #3e8e41;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #222;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    /* Responsive media query for small screens */
+    @media(max-width: 402px){
+      header h1 {
+        font-size: 1.8em;
+      }
+      nav a {
+        font-size: 1.2em;
+      }
+      button {
+        font-size: 1.2em;
+      }
+      .portfolio img,
+      .collage img {
+        max-width: 100%;
+      }
+    }
+
+
+
+    .logo-container {
+  position: relative;
+  display: inline-block; /* or block depending on layout */
+}
+
+.logo {
+  width: 200px; /* set your desired size */
+  height: auto;
+  display: block;
+}
+
+.logo-container h1,
+.logo-container p {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white; /* or any color that contrasts with your image */
+  margin: 0;
+  text-align: center;
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+  <!-- Logo Image -->
+  <img src="img/lo.jpg" alt="Creative Visuals Logo" class="logo" />
+  <h1>Uphiko Films and Pictures</h1>
+  <p>Capturing Moments, Creating Memories</p>
+  <nav>
+    <a href="#catalogs">Catalogs</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- Catalogs Section -->
+<section id="catalogs">
+  <h2>Our Catalogs</h2>
+  <div class="services">
+    <div class="service-card">
+      <h3>Wedding Portfolio</h3>
+      <p>Explore our collection of beautiful wedding photography and videography.</p>
+    </div>
+    <div class="service-card">
+      <h3>Event Portfolio</h3>
+      <p>Discover our highlight reels and photos from various events.</p>
+    </div>
+    <div class="service-card">
+      <h3>Commercial Portfolio</h3>
+      <p>View our professional work showcasing brands and products.</p>
+    </div>
+    <div class="service-card">
+      <h3>Portrait Portfolio</h3>
+      <p>Personalized portraits capturing individual personalities and moments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Toggle Buttons and Portfolio Sections -->
+<button id="togglePortfolio1">Show/Hide Matric Dance</button>
+<section id="portfolio1" style="display: none;">
+  <h2>Matric Dance</h2>
+  <div class="portfolio">
+    <img src="img/1.jpg" alt="Matric Dance Photo 1" />
+    <img src="img/5.jpg" alt="Matric Dance Photo 2" />
+    <img src="img/6.jpg" alt="Matric Dance Photo 3" />
+    <img src="img/7.jpg" alt="Matric Dance Photo 4" />
+    <img src="img/8.jpg" alt="Matric Dance Photo 5" />
+    <img src="img/9.jpg" alt="Matric Dance Photo 6" />
+    <img src="img/10.jpg" alt="Matric Dance Photo 7" />
+    <img src="img/11.jpg" alt="Matric Dance Photo 8" />
+    <img src="img/12.jpg" alt="Matric Dance Photo 9" />
+    <img src="img/13.jpg" alt="Matric Dance Photo 10" />
+    <img src="img/14.jpg" alt="Matric Dance Photo 11" />
+    <img src="img/15.jpg" alt="Matric Dance Photo 12" />
+  </div>
+</section>
+
+<button id="togglePortfolio2">Show/Hide Umemulo</button>
+<section id="portfolio2" style="display: none;">
+  <h2>Event Photos</h2>
+  <div class="portfolio">
+    <img src="img/event1.jpg" alt="Event Photo 1" />
+    <img src="img/event2.jpg" alt="Event Photo 2" />
+  </div>
+</section>
+
+<button id="togglePortfolio3">Show/Hide Indoor Photoshoots</button>
+<section id="portfolio3" style="display: none;">
+  <h2>Indoor Photoshoots</h2>
+  <div class="portfolio">
+    <img src="img/i1.jpg" alt="Graduation Photo 1" />
+    <img src="img/i2.jpg" alt="Graduation Photo 2" />
+    <img src="img/i3.jpg" alt="Graduation Photo 3" />
+    <img src="img/i4.jpg" alt="Graduation Photo 4" />
+    <img src="img/i5.jpg" alt="Graduation Photo 5" />
+    <img src="img/i6.jpg" alt="Graduation Photo 6" />
+    <img src="img/i7.jpg" alt="Graduation Photo 7" />
+    <img src="img/i8.jpg" alt="Graduation Photo 8" />
+    <img src="img/i9.jpg" alt="Graduation Photo 9" />
+    <img src="img/i10.jpg" alt="Graduation Photo 10" />
+    <img src="img/i11.jpg" alt="Graduation Photo 11" />
+    <img src="img/i12.jpg" alt="Graduation Photo 12" />
+  </div>
+</section>
+
+<button id="togglePortfolio4">Show/Hide Umembeso</button>
+<section id="portfolio4" style="display: none;">
+  <h2>Family Photos</h2>
+  <div class="portfolio">
+    <img src="img/u1.jpg" alt="Family Photo 1" />
+    <img src="img/u2.jpg" alt="Family Photo 2" />
+    <img src="img/u3.jpg" alt="Family Photo 1" />
+    <img src="img/u4.jpg" alt="Family Photo 2" />
+    <img src="img/u5.jpg" alt="Family Photo 1" />
+    <img src="img/u6.jpg" alt="Family Photo 2" />
+    <img src="img/u7.jpg" alt="Family Photo 1" />
+    <img src="img/u8.jpg" alt="Family Photo 2" />
+    <img src="img/u9.jpg" alt="Family Photo 1" />
+    <img src="img/u10.jpg" alt="Family Photo 2" />
+    <img src="img/u11.jpg" alt="Family Photo 1" />
+    <img src="img/u12.jpg" alt="Family Photo 2" />
+  </div>
+</section>
+
+<!-- Sound System Rentals -->
+<section id="sound-systems" style="padding:40px 20px; background-color:#fff;">
+  <h2 style="text-align:center; margin-bottom:30px;">Sound System Rentals</h2>
+  <div style="max-width:1200px; margin:auto; text-align:center;">
+    <p>We provide high-quality sound systems for events, weddings, parties, and more. Rent our professional audio equipment for your next occasion!</p>
+    <style>
+      /* Hover effect to change image on mouse over */
+      .equipment-img {
+        transition: all 0.3s ease;
+      }
+      .equipment-img:hover {
+        content: url('img/s11.jpg');
+      }
+    </style>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:20px;">
+      <!-- Example Equipment -->
+      <div style="flex:1 1 200px; padding:15px; border:1px solid #ddd; border-radius:8px;">
+        <img src="img/s1.avif" alt="Speaker System" class="equipment-img" style="width:100%; border-radius:8px;">
+        <h3>Premium Speaker System</h3>
+        <p>Clear, powerful sound for large events.</p>
+      </div>
+      <div style="flex:1 1 200px; padding:15px; border:1px solid #ddd; border-radius:8px;">
+        <img src="img/s2.avif" alt="Microphone" class="equipment-img" style="width:100%; border-radius:8px;">
+        <h3>Wireless Microphones</h3>
+        <p>Perfect for speeches and performances.</p>
+      </div>
+    </div>
+    <div style="margin-top:30px;">
+      <a href="#contact" style="background:#ba672f; color:#fff; padding:15px 30px; border-radius:8px; text-decoration:none; font-weight:bold;">Inquire Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery">
+  <h2>Picture Gallery</h2>
+  <div class="gallery-container">
+    <img src="img/w1.jpg" alt="Wedding Photo 1" />
+    <img src="img/w2.jpg" alt="Wedding Photo 2" />
+    <img src="img/w3.jpg" alt="Wedding Photo 1" />
+    <img src="img/14.jpg" alt="Matric Dance Photo 11" />
+    <img src="img/15.jpg" alt="Matric Dance Photo 12" />
+  </div>
+</section>
+
+<!-- Category Sliding Images -->
+<section id="category-slider" style="padding:40px 20px; background-color:#fff;">
+  <h2 style="text-align:center; margin-bottom:20px;">Highlights</h2>
+  <div class="slider-container">
+    <div class="slider-track">
+      <div class="slide"><img src="img/p1.jpg" alt="Category 1" class="slide-img"/></div>
+      <div class="slide"><img src="img/p2.jpg" alt="Category 2" class="slide-img"/></div>
+      <div class="slide"><img src="img/p3.jpg" alt="Category 3" class="slide-img"/></div>
+      <div class="slide"><img src="img/p4.jpg" alt="Category 4" class="slide-img"/></div>
+      <div class="slide"><img src="img/p5.jpg" alt="Category 5" class="slide-img"/></div>
+      <div class="slide"><img src="img/p6.jpg" alt="Category 1" class="slide-img"/></div>
+      <div class="slide"><img src="img/p7.jpg" alt="Category 2" class="slide-img"/></div>
+      <div class="slide"><img src="img/p11.jpg" alt="Category 3" class="slide-img"/></div>
+      <div class="slide"><img src="img/p9.jpg" alt="Category 4" class="slide-img"/></div>
+      <div class="slide"><img src="img/p10.jpg" alt="Category 5" class="slide-img"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Gallery -->
+<section id="video-gallery">
+  <h2>Video Gallery</h2>
+  <div class="video-container">
+    <video controls width="90%" poster="img/jpg">
+      <source src="video1.mp4" type="video/mp4" />
+    </video>
+    <video controls width="90%" poster="img/.jpg">
+      <source src="video2.mp4" type="video/mp4" />
+    </video>
+    <video controls width="90%" poster="img/.jpg">
+      <source src="video3.mp4" type="video/mp4" />
+    </video>
+  </div>
+</section>
+
+<!-- Contact & Collage -->
+<div style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+
+  <!-- Contact Form -->
+  <form id="orderForm" action="https://formsubmit.co/sphelelejali64@gmail.com" method="POST" style="background:#fff; padding:20px; border-radius:10px;">
+    <h2>Contact Us</h2>
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" placeholder="Name" required>
+    
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" placeholder="Email" required>
+    
+    <label for="number">Number</label>
+    <input type="number" id="number" name="number" placeholder="Number" required>
+    
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Message" required></textarea>
+    <input type="hidden" name="_template" value="table" />
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- Collage with navigation inside frame -->
+  <div style="width: 100%; height: 300px; position: relative; overflow: hidden; border: 2px solid #ccc; border-radius: 8px;">
+    <img src="img/1.jpg" alt="Pic 1" class="collage-img" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; display:none;">
+    <img src="img/v2.jpg" alt="Pic 2" class="collage-img" style="width:80%; height:100%; object-fit:cover; position:absolute; top:0; left:0; display:none;">
+    <img src="img/v3.jpg" alt="Pic 3" class="collage-img" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; display:none;">
+    <img src="img/v4.jpg" alt="Pic 4" class="collage-img" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; display:none;">
+    <img src="img/v5.jpg" alt="Pic 5" class="collage-img" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; display:none;">
+    <img src="img/v6.jpg" alt="Pic 6" class="collage-img" style="width:100%; height:100%; object-fit:cover; position:absolute; top:0; left:0; display:none;">
+    
+    <!-- Prev Button -->
+    <button id="prevBtn" style="position:absolute; top:50%; left:10px; transform:translateY(-50%); background-color: rgba(0,0,0,0.5); color:#fff; border:none; padding:10px; border-radius:50%; cursor:pointer;">&#8592;</button>
+    
+    <!-- Next Button -->
+    <button id="nextBtn" style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background-color: rgba(0,0,0,0.5); color:#fff; border:none; padding:10px; border-radius:50%; cursor:pointer;">&#8594;</button>
+  </div>
+</div>
+
+<!-- Scripts for image zoom and pop-up -->
+<script>
+(function() {
+  const images = document.querySelectorAll('.collage-img');
+  let currentIndex = 0;
+
+  function showImage(index) {
+    images.forEach((img, i) => {
+      img.style.display = i === index ? 'block' : 'none';
+    });
+  }
+
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  if (prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    });
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    });
+  }
+
+  showImage(currentIndex);
+})();
+</script>
+
+<!-- Image pop-up overlay -->
+<script>
+  document.querySelectorAll('.portfolio img').forEach(img => {
+    img.addEventListener('click', () => {
+      const overlay = document.createElement('div');
+      overlay.style.position = 'fixed';
+      overlay.style.top = 0;
+      overlay.style.left = 0;
+      overlay.style.width = '100vw';
+      overlay.style.height = '100vh';
+      overlay.style.backgroundColor = 'rgba(0,0,0,0.8)';
+      overlay.style.display = 'flex';
+      overlay.style.alignItems = 'center';
+      overlay.style.justifyContent = 'center';
+      overlay.style.cursor = 'pointer';
+      overlay.style.zIndex = 9999;
+      const clone = img.cloneNode();
+      clone.style.width = '80%';
+      clone.style.height = 'auto';
+      clone.style.maxWidth = '90%';
+      clone.style.borderRadius = '8px';
+      clone.style.boxShadow = '0 8px 16px rgba(0,0,0,0.3)';
+      overlay.appendChild(clone);
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', () => {
+        document.body.removeChild(overlay);
+      });
+    });
+  });
+
+  // Handle form submit
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.submit();
+    // Optional: show a thank you message
+  });
+</script>
+
+<!-- Modal for zoomed images -->
+<div id="imageModal" class="modal">
+  <span class="close">&times;</span>
+  <img class="modal-content" id="zoomedImg" />
+</div>
+<script>
+  const images = document.querySelectorAll('.portfolio img');
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('zoomedImg');
+  const closeBtn = document.getElementsByClassName('close')[0];
+
+  images.forEach(img => {
+    img.addEventListener('click', () => {
+      modal.style.display = 'block';
+      modalImg.src = img.src;
+      modalImg.alt = img.alt;
+    });
+  });
+  closeBtn.onclick = () => {
+    modal.style.display = 'none';
+  };
+  window.onclick = (event) => {
+    if (event.target == modal) {
+      modal.style.display = 'none';
+    }
+  };
+</script>
+
+<!-- Toggle scripts for portfolios -->
+<script>
+  document.getElementById('togglePortfolio1').addEventListener('click', () => {
+    const section = document.getElementById('portfolio1');
+    section.style.display = (section.style.display === 'none') ? 'block' : 'none';
+  });
+  document.getElementById('togglePortfolio2').addEventListener('click', () => {
+    const section = document.getElementById('portfolio2');
+    section.style.display = (section.style.display === 'none') ? 'block' : 'none';
+  });
+  document.getElementById('togglePortfolio3').addEventListener('click', () => {
+    const section = document.getElementById('portfolio3');
+    section.style.display = (section.style.display === 'none') ? 'block' : 'none';
+  });
+  document.getElementById('togglePortfolio4').addEventListener('click', () => {
+    const section = document.getElementById('portfolio4');
+    section.style.display = (section.style.display === 'none') ? 'block' : 'none';
+  });
+</script>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2024 Uphiko Films and Pictures. All rights reserved.</p>
+</footer>
+</body>
+</html>
